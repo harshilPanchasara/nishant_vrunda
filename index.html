@@ -1,996 +1,228 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Denish & Bhoomi - Engagement Ceremony</title>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: 'Cormorant Garamond', serif;
-  color: #fff;
-  overflow-x: hidden;
-}
-
-/* Section Container */
-.section {
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 40px 20px;
-  position: relative;
-  background: linear-gradient(180deg, #0d2638 0%, #1a3a52 30%, #2d5266 60%, #1a3a52 100%);
-}
-
-.section-content {
-  max-width: 450px;
-  width: 100%;
-  position: relative;
-  z-index: 2;
-}
-
-/* Animated stars background (reusable) */
-.stars {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  top: 0;
-  left: 0;
-}
-
-.star {
-  position: absolute;
-  width: 2px;
-  height: 2px;
-  background: rgba(255, 255, 255, 0.8);
-  border-radius: 50%;
-  animation: twinkle 3s infinite alternate;
-}
-
-@keyframes twinkle {
-  0%, 100% { opacity: 0.3; }
-  50% { opacity: 1; }
-}
-
-/* Floral border top */
-.floral-border {
-  width: 100%;
-  height: 60px;
-  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><g><circle cx="60" cy="40" r="22" fill="%23f4a9b8"/><ellipse cx="50" cy="30" rx="8" ry="12" fill="%23f4a9b8" transform="rotate(-20 50 30)"/><ellipse cx="70" cy="30" rx="8" ry="12" fill="%23f4a9b8" transform="rotate(20 70 30)"/><circle cx="60" cy="45" r="8" fill="%23fff9e6"/><circle cx="140" cy="50" r="18" fill="%23fff9e6"/><circle cx="130" cy="40" r="12" fill="%23fff9e6" opacity="0.9"/><circle cx="150" cy="40" r="12" fill="%23fff9e6" opacity="0.9"/><circle cx="140" cy="50" r="6" fill="%23ffd98e"/><path d="M180 60 Q185 50 190 60 Q195 50 200 60" stroke="%23527a52" stroke-width="3" fill="none"/><use href="%2360" x="280"/><use href="%23140" x="200"/><use href="%23180" x="140"/><use href="%2360" x="460"/><use href="%23140" x="360"/><use href="%2360" x="660"/><use href="%23140" x="560"/><use href="%2360" x="860"/><use href="%23140" x="760"/><use href="%2360" x="1060"/><use href="%23140" x="960"/></g></svg>');
-  background-size: cover;
-  background-repeat: repeat-x;
-  margin-bottom: 20px;
-}
-
-/* Floral border bottom */
-.floral-border-bottom {
-  width: 100%;
-  height: 60px;
-  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><g transform="rotate(180 600 60)"><circle cx="60" cy="40" r="22" fill="%23f4a9b8"/><ellipse cx="50" cy="30" rx="8" ry="12" fill="%23f4a9b8" transform="rotate(-20 50 30)"/><ellipse cx="70" cy="30" rx="8" ry="12" fill="%23f4a9b8" transform="rotate(20 70 30)"/><circle cx="60" cy="45" r="8" fill="%23fff9e6"/><circle cx="140" cy="50" r="18" fill="%23fff9e6"/><circle cx="130" cy="40" r="12" fill="%23fff9e6" opacity="0.9"/><circle cx="150" cy="40" r="12" fill="%23fff9e6" opacity="0.9"/><circle cx="140" cy="50" r="6" fill="%23ffd98e"/><use href="%2360" x="280"/><use href="%23140" x="200"/><use href="%2360" x="460"/><use href="%23140" x="360"/><use href="%2360" x="660"/><use href="%23140" x="560"/><use href="%2360" x="860"/><use href="%23140" x="760"/><use href="%2360" x="1060"/><use href="%23140" x="960"/></g></svg>');
-  background-size: cover;
-  background-repeat: repeat-x;
-  margin-top: 20px;
-}
-
-/* Typography */
-h1, h2, h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 700;
-}
-
-.script-title {
-  font-family: 'Great Vibes', cursive;
-  font-size: 3.2rem;
-  color: #fff9e6;
-  margin: 20px 0;
-  line-height: 1.2;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-  text-align: center;
-}
-
-.couple-names {
-  font-size: 2.5rem;
-  font-weight: 700;
-  letter-spacing: 2px;
-  margin: 20px 0;
-  color: #fff;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-  text-align: center;
-}
-
-.ampersand {
-  font-family: 'Great Vibes', cursive;
-  font-size: 2rem;
-  margin: 0 10px;
-  color: #f4a9b8;
-}
-
-.section-title {
-  font-size: 2rem;
-  color: #fff9e6;
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.text-center {
-  text-align: center;
-}
-
-.devanagari {
-  font-family: 'Noto Sans Devanagari', sans-serif;
-}
-
-/* PAGE 1: Welcome Page */
-#page1 .doves {
-  width: 120px;
-  height: 80px;
-  margin: 40px auto 20px;
-  position: relative;
-}
-
-.dove {
-  position: absolute;
-  width: 50px;
-  height: 40px;
-}
-
-.dove-left {
-  left: 0;
-  animation: fly-left 3s ease-in-out infinite;
-}
-
-.dove-right {
-  right: 0;
-  animation: fly-right 3s ease-in-out infinite;
-  transform: scaleX(-1);
-}
-
-@keyframes fly-left {
-  0%, 100% { transform: translateY(0) rotate(-5deg); }
-  50% { transform: translateY(-5px) rotate(-10deg); }
-}
-
-@keyframes fly-right {
-  0%, 100% { transform: scaleX(-1) translateY(0) rotate(-5deg); }
-  50% { transform: scaleX(-1) translateY(-5px) rotate(-10deg); }
-}
-
-.date-block {
-  font-size: 1.3rem;
-  margin: 25px 0;
-  line-height: 1.8;
-  color: #fff9e6;
-  text-align: center;
-}
-
-.date-main {
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: 1px;
-}
-
-.super {
-  font-size: 0.8em;
-  vertical-align: super;
-}
-
-.location {
-  margin: 20px 0;
-  line-height: 1.8;
-  color: #e8f4f8;
-  font-size: 1.1rem;
-}
-
-.location strong {
-  display: block;
-  font-size: 1.15rem;
-  margin-bottom: 5px;
-}
-
-.lunch-note {
-  font-style: italic;
-  color: #d4e8f0;
-  margin-top: 15px;
-  font-size: 1.05rem;
-}
-
-.couple-illustration {
-  width: 100%;
-  max-width: 350px;
-  margin: 30px auto;
-  position: relative;
-  height: 400px;
-}
-
-.person {
-  position: absolute;
-  bottom: 0;
-}
-
-.groom {
-  left: 20px;
-  width: 140px;
-  height: 300px;
-}
-
-.bride {
-  right: 20px;
-  width: 150px;
-  height: 320px;
-}
-
-.floor {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 60px;
-  background: linear-gradient(45deg, #1a1a1a 25%, transparent 25%, transparent 75%, #1a1a1a 75%, #1a1a1a),
-              linear-gradient(45deg, #1a1a1a 25%, transparent 25%, transparent 75%, #1a1a1a 75%, #1a1a1a);
-  background-size: 40px 40px;
-  background-position: 0 0, 20px 20px;
-  opacity: 0.4;
-}
-
-.scroll-indicator {
-  position: absolute;
-  bottom: 30px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 2rem;
-  color: #fff9e6;
-  animation: bounce 2s infinite;
-  cursor: pointer;
-}
-
-@keyframes bounce {
-  0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
-  40% { transform: translateX(-50%) translateY(-10px); }
-  60% { transform: translateX(-50%) translateY(-5px); }
-}
-
-/* PAGE 2: Sanskrit Shloka */
-.shloka-box {
-  background: rgba(0, 0, 0, 0.3);
-  border: 2px solid #f4a9b8;
-  border-radius: 20px;
-  padding: 30px;
-  margin: 20px 0;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-}
-
-.shloka-text {
-  font-size: 1.5rem;
-  line-height: 2;
-  color: #fff9e6;
-  margin-bottom: 20px;
-  text-align: center;
-}
-
-.shloka-meaning {
-  font-size: 1.1rem;
-  line-height: 1.8;
-  color: #e8f4f8;
-  font-style: italic;
-  text-align: center;
-  border-top: 1px solid rgba(244, 169, 184, 0.3);
-  padding-top: 20px;
-}
-
-.intro-text {
-  font-size: 1.2rem;
-  line-height: 1.8;
-  color: #e8f4f8;
-  text-align: center;
-  margin: 25px 0;
-}
-
-.bride-groom-box {
-  background: rgba(0, 0, 0, 0.2);
-  border: 1px solid rgba(244, 169, 184, 0.5);
-  border-radius: 15px;
-  padding: 20px;
-  margin: 15px 0;
-}
-
-.bride-groom-box h3 {
-  font-size: 1.8rem;
-  color: #f4a9b8;
-  margin-bottom: 10px;
-  text-align: center;
-}
-
-.bride-groom-box p {
-  font-size: 1.1rem;
-  color: #e8f4f8;
-  line-height: 1.6;
-  text-align: center;
-}
-
-/* PAGE 3: Ceremony Details */
-.calendar-box {
-  background: rgba(0, 0, 0, 0.3);
-  border: 2px solid #f4a9b8;
-  border-radius: 20px;
-  padding: 30px;
-  margin: 20px 0;
-  text-align: center;
-}
-
-.calendar-date {
-  font-size: 4rem;
-  font-weight: 700;
-  color: #f4a9b8;
-  line-height: 1;
-}
-
-.calendar-month {
-  font-size: 1.8rem;
-  color: #fff9e6;
-  margin-top: 10px;
-}
-
-.calendar-day {
-  font-size: 1.3rem;
-  color: #e8f4f8;
-  margin-top: 5px;
-}
-
-.countdown-timer {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-  margin: 30px 0;
-}
-
-.countdown-item {
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid #f4a9b8;
-  border-radius: 15px;
-  padding: 15px 10px;
-}
-
-.countdown-number {
-  font-size: 2rem;
-  font-weight: 700;
-  color: #f4a9b8;
-  display: block;
-}
-
-.countdown-label {
-  font-size: 0.9rem;
-  color: #e8f4f8;
-  margin-top: 5px;
-  display: block;
-}
-
-.venue-info {
-  margin: 25px 0;
-  line-height: 1.8;
-}
-
-.venue-info h4 {
-  font-size: 1.5rem;
-  color: #fff9e6;
-  margin-bottom: 10px;
-}
-
-.venue-info p {
-  font-size: 1.1rem;
-  color: #e8f4f8;
-}
-
-.map-button {
-  display: inline-block;
-  background: #f4a9b8;
-  color: #1a3a52;
-  padding: 15px 30px;
-  border-radius: 30px;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 1.1rem;
-  margin-top: 20px;
-  transition: all 0.3s ease;
-}
-
-.map-button:hover {
-  background: #fff9e6;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(244, 169, 184, 0.4);
-}
-
-/* PAGE 4: Photo Gallery */
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-  margin: 20px 0;
-}
-
-.gallery-item {
-  aspect-ratio: 1;
-  background: linear-gradient(135deg, rgba(244, 169, 184, 0.3), rgba(255, 249, 230, 0.2));
-  border: 2px solid rgba(244, 169, 184, 0.5);
-  border-radius: 15px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 3rem;
-  color: #f4a9b8;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.gallery-item:hover {
-  transform: scale(1.05);
-  border-color: #f4a9b8;
-}
-
-.gallery-item::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: radial-gradient(circle, rgba(255, 249, 230, 0.1) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-.gallery-placeholder {
-  font-size: 1rem;
-  color: #e8f4f8;
-  text-align: center;
-  margin-top: 20px;
-  font-style: italic;
-}
-
-/* PAGE 5: Closing */
-.closing-message {
-  background: rgba(0, 0, 0, 0.3);
-  border: 2px solid #f4a9b8;
-  border-radius: 20px;
-  padding: 30px;
-  margin: 20px 0;
-  text-align: center;
-}
-
-.closing-message p {
-  font-size: 1.3rem;
-  line-height: 1.8;
-  color: #e8f4f8;
-  margin: 15px 0;
-}
-
-.family-names {
-  font-size: 1.1rem;
-  color: #f4a9b8;
-  margin-top: 25px;
-  font-weight: 600;
-}
-
-.final-blessing {
-  font-size: 1.5rem;
-  color: #fff9e6;
-  margin: 25px 0;
-}
-
-.share-button {
-  display: inline-block;
-  background: #25D366;
-  color: #fff;
-  padding: 15px 30px;
-  border-radius: 30px;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 1.1rem;
-  margin-top: 20px;
-  transition: all 0.3s ease;
-}
-
-.share-button:hover {
-  background: #128C7E;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
-}
-
-.share-button::before {
-  content: '📱 ';
-  font-size: 1.3rem;
-}
-
-/* Responsive Design */
-@media (max-width: 480px) {
-  .script-title {
-    font-size: 2.5rem;
-  }
-  
-  .couple-names {
-    font-size: 2rem;
-  }
-  
-  .section-title {
-    font-size: 1.6rem;
-  }
-  
-  .shloka-text {
-    font-size: 1.2rem;
-  }
-  
-  .calendar-date {
-    font-size: 3rem;
-  }
-  
-  .countdown-timer {
-    gap: 10px;
-  }
-  
-  .countdown-number {
-    font-size: 1.5rem;
-  }
-  
-  .countdown-label {
-    font-size: 0.8rem;
-  }
-}
-
-/* Navigation Dots */
-.nav-dots {
-  position: fixed;
-  right: 20px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 1000;
-}
-
-.nav-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: rgba(255, 249, 230, 0.3);
-  margin: 15px 0;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.nav-dot.active {
-  background: #f4a9b8;
-  transform: scale(1.3);
-}
-
-.nav-dot:hover {
-  background: rgba(244, 169, 184, 0.7);
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mikael & Liyana - Wedding Invitation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marcellus&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Marcellus', serif;
+            background-color: #f5f5f5;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 100vw;
+        }
+
+        .page {
+            width: 100vw;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 40px 20px;
+        }
+
+        .page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 1;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            max-width: 800px;
+            padding: 60px 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Page 1 - Main Invitation */
+        .page-1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            /* You can also use: */
+            /* background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); */
+            /* background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); */
+            /* background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); */
+        }
+
+        .page-1 .content {
+            background: rgba(255, 255, 255, 0.95);
+            color: #5a4a3a;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .decorative-line {
+            width: 80px;
+            height: 2px;
+            background: #c9a66b;
+            margin: 20px auto;
+        }
+
+        .names {
+            font-family: 'Great Vibes', cursive;
+            font-size: 72px;
+            margin: 30px 0;
+            color: #5a4a3a;
+            line-height: 1.2;
+        }
+
+        .ampersand {
+            font-size: 48px;
+            margin: 0 20px;
+            color: #c9a66b;
+        }
+
+        .invitation-text {
+            font-size: 18px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin: 20px 0;
+            color: #5a4a3a;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            letter-spacing: 2px;
+            color: #7a6a5a;
+            margin: 15px 0;
+        }
+
+        .date-time {
+            font-size: 20px;
+            margin: 30px 0;
+            line-height: 1.8;
+            color: #5a4a3a;
+        }
+
+        .date-time strong {
+            font-size: 24px;
+            display: block;
+            color: #c9a66b;
+            margin: 10px 0;
+        }
+
+        .venue {
+            font-size: 18px;
+            margin: 25px 0;
+            line-height: 1.6;
+            color: #5a4a3a;
+        }
+
+        .venue-name {
+            font-size: 22px;
+            font-weight: bold;
+            color: #c9a66b;
+            margin: 10px 0;
+        }
+
+        .ornament {
+            font-size: 48px;
+            color: #c9a66b;
+            margin: 20px 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .names {
+                font-size: 48px;
+            }
+
+            .ampersand {
+                font-size: 32px;
+            }
+
+            .invitation-text {
+                font-size: 14px;
+            }
+
+            .date-time {
+                font-size: 16px;
+            }
+
+            .content {
+                padding: 40px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .names {
+                font-size: 36px;
+            }
+
+            .invitation-text {
+                font-size: 12px;
+                letter-spacing: 2px;
+            }
+        }
+    </style>
 </head>
 <body>
-
-<!-- Navigation Dots -->
-<div class="nav-dots">
-  <div class="nav-dot active" onclick="scrollToSection('page1')"></div>
-  <div class="nav-dot" onclick="scrollToSection('page2')"></div>
-  <div class="nav-dot" onclick="scrollToSection('page3')"></div>
-  <div class="nav-dot" onclick="scrollToSection('page4')"></div>
-  <div class="nav-dot" onclick="scrollToSection('page5')"></div>
-</div>
-
-<!-- PAGE 1: Welcome Page -->
-<section class="section" id="page1">
-  <div class="stars" id="starsContainer1"></div>
-  
-  <div class="section-content">
-    <div class="floral-border"></div>
-    
-    <div class="doves">
-      <svg class="dove dove-left" viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="50" cy="45" rx="18" ry="22" fill="#f4d9c9"/>
-        <ellipse cx="45" cy="35" rx="12" ry="10" fill="#f4d9c9"/>
-        <circle cx="43" cy="33" r="2" fill="#2c2c2c"/>
-        <path d="M 25 45 Q 15 35 10 40 Q 15 45 25 50" fill="#f4d9c9"/>
-        <path d="M 75 45 Q 85 30 90 35 Q 85 42 75 50" fill="#f4d9c9"/>
-        <path d="M 50 60 L 48 70 L 50 65 L 52 70 Z" fill="#e8b4a0"/>
-        <ellipse cx="50" cy="50" rx="8" ry="10" fill="#8b4513" opacity="0.3"/>
-      </svg>
-      <svg class="dove dove-right" viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="50" cy="45" rx="18" ry="22" fill="#f4d9c9"/>
-        <ellipse cx="45" cy="35" rx="12" ry="10" fill="#f4d9c9"/>
-        <circle cx="43" cy="33" r="2" fill="#2c2c2c"/>
-        <path d="M 25 45 Q 15 35 10 40 Q 15 45 25 50" fill="#f4d9c9"/>
-        <path d="M 75 45 Q 85 30 90 35 Q 85 42 75 50" fill="#f4d9c9"/>
-        <path d="M 50 60 L 48 70 L 50 65 L 52 70 Z" fill="#e8b4a0"/>
-        <ellipse cx="50" cy="50" rx="8" ry="10" fill="#8b4513" opacity="0.3"/>
-      </svg>
+    <div class="container">
+        <!-- Page 1: Main Invitation -->
+        <div class="page page-1">
+            <div class="content">
+                <div class="ornament">❦</div>
+                
+                <p class="invitation-text">Together with their families</p>
+                
+                <div class="decorative-line"></div>
+                
+                <h1 class="names">
+                    Mikael <span class="ampersand">&</span> Liyana
+                </h1>
+                
+                <div class="decorative-line"></div>
+                
+                <p class="subtitle">Request the honor of your presence</p>
+                <p class="subtitle">at the celebration of their marriage</p>
+                
+                <div class="date-time">
+                    <strong>Saturday, the Twenty-Seventh of December</strong>
+                    Two Thousand and Twenty-Six
+                    <br><br>
+                    <strong>6:00 PM</strong>
+                    Ceremony & Reception to Follow
+                </div>
+                
+                <div class="decorative-line"></div>
+                
+                <div class="venue">
+                    <p class="venue-name">The Grand Ballroom</p>
+                    <p>123 Elegant Avenue</p>
+                    <p>City, State 12345</p>
+                </div>
+                
+                <div class="decorative-line"></div>
+                
+                <p class="subtitle">Kindly RSVP by December 1st, 2026</p>
+                
+                <div class="ornament">❦</div>
+            </div>
+        </div>
     </div>
-    
-    <h1 class="script-title">Engagement Ceremony</h1>
-    
-    <h2 class="couple-names">
-      Denish <span class="ampersand">&</span> Bhoomi
-    </h2>
-    
-    <div class="date-block">
-      <div class="date-main">Sunday, 19<span class="super">th</span> April 2026</div>
-      <div>At</div>
-      <div class="location">
-        <strong>360, Toorak Road,</strong>
-        Victoria, South Yarra
-      </div>
-      <div class="lunch-note">Follow By Lunch</div>
-    </div>
-    
-    <div class="couple-illustration">
-      <div class="floor"></div>
-      
-      <!-- Groom -->
-      <div class="person groom">
-        <svg viewBox="0 0 140 300" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="70" cy="40" rx="22" ry="28" fill="#d4a574"/>
-          <ellipse cx="70" cy="20" rx="24" ry="22" fill="#2c2c2c"/>
-          <circle cx="65" cy="38" r="2" fill="#2c2c2c"/>
-          <circle cx="75" cy="38" r="2" fill="#2c2c2c"/>
-          <path d="M 65 48 Q 70 50 75 48" stroke="#2c2c2c" stroke-width="1.5" fill="none"/>
-          <rect x="45" y="65" width="50" height="80" fill="#2c3e50" rx="8"/>
-          <path d="M 70 65 L 70 145" stroke="#fff" stroke-width="2"/>
-          <rect x="60" y="70" width="8" height="12" fill="#fff" rx="2"/>
-          <circle cx="64" cy="90" r="3" fill="#fff"/>
-          <circle cx="64" cy="105" r="3" fill="#fff"/>
-          <circle cx="64" cy="120" r="3" fill="#fff"/>
-          <path d="M 55 65 L 62 75 L 70 65" fill="#fff"/>
-          <path d="M 85 65 L 78 75 L 70 65" fill="#fff"/>
-          <ellipse cx="38" cy="90" rx="10" ry="35" fill="#2c3e50" transform="rotate(-25 38 90)"/>
-          <ellipse cx="102" cy="90" rx="10" ry="35" fill="#2c3e50" transform="rotate(25 102 90)"/>
-          <ellipse cx="28" cy="140" rx="8" ry="10" fill="#d4a574"/>
-          <rect x="22" y="145" width="12" height="10" fill="#8b0000" rx="2"/>
-          <circle cx="28" cy="150" r="3" fill="#ffd700"/>
-          <ellipse cx="112" cy="130" rx="8" ry="10" fill="#d4a574"/>
-          <rect x="50" y="145" width="18" height="80" fill="#2c3e50"/>
-          <rect x="72" y="145" width="18" height="80" fill="#2c3e50"/>
-          <ellipse cx="59" cy="230" rx="12" ry="8" fill="#1a1a1a"/>
-          <ellipse cx="81" cy="230" rx="12" ry="8" fill="#1a1a1a"/>
-        </svg>
-      </div>
-      
-      <!-- Bride -->
-      <div class="person bride">
-        <svg viewBox="0 0 150 320" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="75" cy="40" rx="22" ry="28" fill="#f4d4b8"/>
-          <ellipse cx="75" cy="25" rx="26" ry="20" fill="#3d2817"/>
-          <path d="M 50 30 Q 48 45 52 55" stroke="#3d2817" stroke-width="8" fill="none"/>
-          <path d="M 100 30 Q 102 50 98 65" stroke="#3d2817" stroke-width="8" fill="none"/>
-          <circle cx="68" cy="38" r="2" fill="#2c2c2c"/>
-          <circle cx="82" cy="38" r="2" fill="#2c2c2c"/>
-          <path d="M 68 48 Q 75 51 82 48" stroke="#c97676" stroke-width="1.5" fill="none"/>
-          <path d="M 75 65 L 45 85 L 48 140 L 102 140 L 105 85 Z" fill="#f4c9d0"/>
-          <ellipse cx="40" cy="100" rx="8" ry="30" fill="#f4d4b8" transform="rotate(-15 40 100)"/>
-          <ellipse cx="110" cy="100" rx="8" ry="30" fill="#f4d4b8" transform="rotate(15 110 100)"/>
-          <ellipse cx="38" cy="135" rx="7" ry="9" fill="#f4d4b8"/>
-          <ellipse cx="112" cy="135" rx="7" ry="9" fill="#f4d4b8"/>
-          <g transform="translate(30, 140)">
-            <circle cx="0" cy="0" r="8" fill="#ffb6c8"/>
-            <circle cx="8" cy="-5" r="6" fill="#fff9e6"/>
-            <circle cx="-8" cy="-3" r="6" fill="#f4a9b8"/>
-            <circle cx="4" cy="6" r="5" fill="#fff9e6"/>
-            <circle cx="-5" cy="5" r="5" fill="#ffb6c8"/>
-            <path d="M 0 8 L -2 20 L 0 18 L 2 20 Z" fill="#527a52" stroke="#3d5c3d" stroke-width="1"/>
-          </g>
-          <path d="M 48 140 Q 30 200 25 240 Q 35 245 45 240 Q 55 265 65 280 L 75 285 L 85 280 Q 95 265 105 240 Q 115 245 125 240 Q 120 200 102 140 Z" fill="#f4c9d0"/>
-          <path d="M 60 150 Q 75 155 90 150" stroke="#f4a9b8" stroke-width="2" fill="none" opacity="0.6"/>
-          <path d="M 55 170 Q 75 175 95 170" stroke="#f4a9b8" stroke-width="2" fill="none" opacity="0.6"/>
-          <circle cx="65" cy="190" r="3" fill="#f4a9b8" opacity="0.5"/>
-          <circle cx="75" cy="200" r="3" fill="#f4a9b8" opacity="0.5"/>
-          <circle cx="85" cy="190" r="3" fill="#f4a9b8" opacity="0.5"/>
-        </svg>
-      </div>
-    </div>
-    
-    <div class="floral-border-bottom"></div>
-    
-    <div class="scroll-indicator" onclick="scrollToSection('page2')">↓</div>
-  </div>
-</section>
-
-<!-- PAGE 2: Sanskrit Shloka & Introduction -->
-<section class="section" id="page2">
-  <div class="stars" id="starsContainer2"></div>
-  
-  <div class="section-content">
-    <div class="floral-border"></div>
-    
-    <h2 class="section-title">Divine Blessings</h2>
-    
-    <div class="shloka-box">
-      <div class="shloka-text devanagari">
-        ॐ सह नाववतु ।<br>
-        सह नौ भुनक्तु ।<br>
-        सह वीर्यं करवावहै ।<br>
-        तेजस्वि नावधीतमस्तु मा विद्विषावहै ॥
-      </div>
-      <div class="shloka-meaning">
-        "May we be protected together,<br>
-        May we be nourished together,<br>
-        May we work together with great energy,<br>
-        May our study be enlightening,<br>
-        May no obstacle arise between us."
-      </div>
-    </div>
-    
-    <p class="intro-text">
-      With the blessings of our families and the grace of the Almighty, 
-      we joyfully invite you to celebrate the sacred engagement ceremony 
-      uniting two souls and two families.
-    </p>
-    
-    <div class="bride-groom-box">
-      <h3>Denish</h3>
-      <p>Son of Mr. & Mrs. Patel</p>
-    </div>
-    
-    <div class="bride-groom-box">
-      <h3>Bhoomi</h3>
-      <p>Daughter of Mr. & Mrs. Shah</p>
-    </div>
-    
-    <p class="intro-text" style="margin-top: 30px; font-style: italic;">
-      Your presence would be a blessing as we embark on this beautiful journey together.
-    </p>
-    
-    <div class="floral-border-bottom"></div>
-    
-    <div class="scroll-indicator" onclick="scrollToSection('page3')">↓</div>
-  </div>
-</section>
-
-<!-- PAGE 3: Ceremony Details & Location -->
-<section class="section" id="page3">
-  <div class="stars" id="starsContainer3"></div>
-  
-  <div class="section-content">
-    <div class="floral-border"></div>
-    
-    <h2 class="section-title">Ceremony Details</h2>
-    
-    <div class="calendar-box">
-      <div class="calendar-date">19</div>
-      <div class="calendar-month">APRIL 2026</div>
-      <div class="calendar-day">SUNDAY</div>
-    </div>
-    
-    <h3 class="text-center" style="font-size: 1.5rem; color: #fff9e6; margin: 25px 0;">
-      Time Remaining Until Our Special Day
-    </h3>
-    
-    <div class="countdown-timer">
-      <div class="countdown-item">
-        <span class="countdown-number" id="days">0</span>
-        <span class="countdown-label">Days</span>
-      </div>
-      <div class="countdown-item">
-        <span class="countdown-number" id="hours">0</span>
-        <span class="countdown-label">Hours</span>
-      </div>
-      <div class="countdown-item">
-        <span class="countdown-number" id="minutes">0</span>
-        <span class="countdown-label">Minutes</span>
-      </div>
-      <div class="countdown-item">
-        <span class="countdown-number" id="seconds">0</span>
-        <span class="countdown-label">Seconds</span>
-      </div>
-    </div>
-    
-    <div class="venue-info text-center">
-      <h4>Venue</h4>
-      <p><strong>360, Toorak Road</strong></p>
-      <p>Victoria, South Yarra</p>
-      <p style="margin-top: 15px;">📍 Melbourne, Australia</p>
-    </div>
-    
-    <div class="text-center">
-      <a href="https://www.google.com/maps/search/?api=1&query=360+Toorak+Road+Victoria+South+Yarra" 
-         target="_blank" 
-         class="map-button">
-        Open in Google Maps
-      </a>
-    </div>
-    
-    <div class="floral-border-bottom"></div>
-    
-    <div class="scroll-indicator" onclick="scrollToSection('page4')">↓</div>
-  </div>
-</section>
-
-<!-- PAGE 4: Photo Gallery -->
-<section class="section" id="page4">
-  <div class="stars" id="starsContainer4"></div>
-  
-  <div class="section-content">
-    <div class="floral-border"></div>
-    
-    <h2 class="section-title">Our Memories</h2>
-    
-    <div class="gallery-grid">
-      <div class="gallery-item">
-        <span>💑</span>
-      </div>
-      <div class="gallery-item">
-        <span>🌸</span>
-      </div>
-      <div class="gallery-item">
-        <span>💍</span>
-      </div>
-      <div class="gallery-item">
-        <span>❤️</span>
-      </div>
-      <div class="gallery-item">
-        <span>🎊</span>
-      </div>
-      <div class="gallery-item">
-        <span>🌹</span>
-      </div>
-    </div>
-    
-    <p class="gallery-placeholder">
-      Capturing the beautiful moments of our journey together
-    </p>
-    
-    <div class="floral-border-bottom"></div>
-    
-    <div class="scroll-indicator" onclick="scrollToSection('page5')">↓</div>
-  </div>
-</section>
-
-<!-- PAGE 5: Closing -->
-<section class="section" id="page5">
-  <div class="stars" id="starsContainer5"></div>
-  
-  <div class="section-content">
-    <div class="floral-border"></div>
-    
-    <h2 class="section-title">Thank You</h2>
-    
-    <div class="closing-message">
-      <p>
-        Your love, blessings, and presence mean the world to us.
-      </p>
-      <p>
-        As we begin this sacred journey of togetherness, 
-        we seek your good wishes and divine blessings.
-      </p>
-      <p>
-        May this union be filled with joy, prosperity, and eternal love.
-      </p>
-      
-      <div class="final-blessing devanagari">
-        शुभ मंगल सावधान
-      </div>
-      <div style="color: #e8f4f8; font-style: italic; margin-top: 10px;">
-        (Auspicious Beginning)
-      </div>
-      
-      <div class="family-names">
-        With warm regards,<br>
-        The Patel Family & The Shah Family
-      </div>
-    </div>
-    
-    <div class="text-center">
-      <a href="https://wa.me/?text=Join%20us%20in%20celebrating%20the%20engagement%20of%20Denish%20%26%20Bhoomi%20on%2019th%20April%202026%20at%20360%20Toorak%20Road%2C%20Victoria%2C%20South%20Yarra" 
-         target="_blank" 
-         class="share-button">
-        Share Invitation
-      </a>
-    </div>
-    
-    <div class="floral-border-bottom"></div>
-  </div>
-</section>
-
-<script>
-// Generate stars for each section
-function generateStars(containerId, count = 80) {
-  const container = document.getElementById(containerId);
-  for (let i = 0; i < count; i++) {
-    const star = document.createElement('div');
-    star.className = 'star';
-    star.style.left = Math.random() * 100 + '%';
-    star.style.top = Math.random() * 100 + '%';
-    star.style.animationDelay = Math.random() * 3 + 's';
-    star.style.animationDuration = (2 + Math.random() * 2) + 's';
-    container.appendChild(star);
-  }
-}
-
-generateStars('starsContainer1');
-generateStars('starsContainer2');
-generateStars('starsContainer3');
-generateStars('starsContainer4');
-generateStars('starsContainer5');
-
-// Countdown Timer
-function updateCountdown() {
-  const eventDate = new Date('2026-04-19T10:00:00').getTime();
-  const now = new Date().getTime();
-  const distance = eventDate - now;
-  
-  if (distance > 0) {
-    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-    
-    document.getElementById('days').textContent = days;
-    document.getElementById('hours').textContent = hours;
-    document.getElementById('minutes').textContent = minutes;
-    document.getElementById('seconds').textContent = seconds;
-  } else {
-    document.getElementById('days').textContent = '0';
-    document.getElementById('hours').textContent = '0';
-    document.getElementById('minutes').textContent = '0';
-    document.getElementById('seconds').textContent = '0';
-  }
-}
-
-updateCountdown();
-setInterval(updateCountdown, 1000);
-
-// Scroll to Section
-function scrollToSection(sectionId) {
-  document.getElementById(sectionId).scrollIntoView({
-    behavior: 'smooth'
-  });
-}
-
-// Update Navigation Dots on Scroll
-function updateNavigationDots() {
-  const sections = document.querySelectorAll('.section');
-  const dots = document.querySelectorAll('.nav-dot');
-  
-  let currentSection = '';
-  
-  sections.forEach((section, index) => {
-    const sectionTop = section.offsetTop;
-    const sectionHeight = section.clientHeight;
-    
-    if (window.pageYOffset >= sectionTop - sectionHeight / 3) {
-      currentSection = section.getAttribute('id');
-    }
-  });
-  
-  dots.forEach((dot, index) => {
-    dot.classList.remove('active');
-    if (currentSection === 'page' + (index + 1)) {
-      dot.classList.add('active');
-    }
-  });
-}
-
-window.addEventListener('scroll', updateNavigationDots);
-window.addEventListener('load', updateNavigationDots);
-
-// Gallery Item Click Effect
-document.querySelectorAll('.gallery-item').forEach(item => {
-  item.addEventListener('click', function() {
-    this.style.transform = 'scale(0.95)';
-    setTimeout(() => {
-      this.style.transform = 'scale(1)';
-    }, 200);
-  });
-});
-</script>
-
 </body>
 </html>
