@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aarav &amp; Diya - Sagai Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hind+Vadodara:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1d2b53;--deep:#111a36;--marigold:#e5b25d;--rani:#a63a50;--paper:#fdf6f0;--ink:#2b2233}
+body[data-theme=wine]{--green:#5b0e2d;--deep:#360819;--marigold:#f2c14e;--rani:#a8472f;--paper:#fff7e8}
+body[data-theme=peacock]{--green:#0f4c45;--deep:#0a3531;--marigold:#f6a81c;--rani:#b81d5b;--paper:#fff8ea}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--deep);color:var(--ink);font:17px/1.7 'Hind Vadodara',sans-serif;text-align:center}
+main{max-width:520px;margin:auto;background:var(--paper);overflow:hidden}
+h1,h2{font-family:'Rozha One',serif;font-weight:400;line-height:1.25}
+h2{font-size:1.8rem;color:var(--rani);margin-bottom:16px}
+section{padding:40px 24px}
+
+/* Toran */
+.toran{display:flex;justify-content:space-between;background:var(--green);border-top:8px solid var(--marigold);padding:0 4px}
+.toran span{width:11%;display:flex;flex-direction:column;align-items:center;transform-origin:top;animation:sway 3s ease-in-out infinite alternate}
+.toran i{width:22px;height:22px;border-radius:50%;background:radial-gradient(#ffd45c 25%,var(--marigold) 55%,#e06a00)}
+.toran b{width:22px;height:34px;background:#4f9d3a;border-radius:0 100% 0 100%;transform:rotate(45deg);margin-top:6px}
+.toran span:nth-child(even){animation-delay:.8s}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+
+header{background:var(--green);color:var(--paper);padding:36px 20px 70px;border-radius:0 0 50% 50%/0 0 60px 60px}
+header h1{font-size:clamp(3rem,14vw,4.5rem);color:var(--marigold);margin:14px 0}
+header h1 small{display:block;font-size:1.8rem;color:var(--paper)}
+
+.family{border:3px double var(--marigold);border-radius:120px 120px 12px 12px;padding:38px 16px 20px;margin-top:18px}
+.family h3{font:400 1.6rem 'Rozha One',serif;color:var(--green)}
+
+.event{background:var(--rani);color:var(--paper)}
+.event h2{color:var(--marigold)}
+.date{font:400 2.4rem 'Rozha One',serif}
+.count{display:flex;justify-content:center;gap:10px;margin-top:22px}
+.count div{background:var(--paper);color:var(--rani);border-radius:40px 40px 8px 8px;width:70px;padding:10px 0;line-height:1.3}
+.count strong{display:block;font-size:1.5rem}
+
+a.btn{display:inline-block;margin:14px 6px 0;padding:11px 24px;border-radius:30px;background:var(--green);color:var(--paper);text-decoration:none;font-weight:600}
+a.btn:focus-visible{outline:3px solid var(--marigold);outline-offset:3px}
+footer{background:var(--green);color:var(--paper);padding:30px 20px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.cover{position:fixed;inset:0;z-index:20;background:var(--green);color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:transform .9s,visibility .9s}
+.cover.open{transform:translateY(-100%);visibility:hidden}
+.cover h2{color:var(--marigold);font-size:2.6rem;margin:0}
+button{font:600 1rem 'Hind Vadodara',sans-serif;border:0;border-radius:30px;padding:11px 24px;cursor:pointer;background:var(--marigold);color:var(--deep)}
+.tools{position:fixed;right:12px;bottom:12px;z-index:10;display:flex;gap:8px}
+.tools button{width:44px;height:44px;padding:0;border:2px solid var(--paper);box-shadow:0 2px 8px #0005}
+.petal{position:fixed;top:-20px;width:12px;height:16px;background:var(--marigold);border-radius:100% 0;pointer-events:none;z-index:9;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(60px,105vh) rotate(540deg)}}
+.time{list-style:none;text-align:left;border-left:3px solid var(--marigold);margin-left:8px}
+.time li{position:relative;padding:0 0 18px 22px}
+.time li::before{content:'';position:absolute;left:-10px;top:6px;width:17px;height:17px;border-radius:50%;background:var(--rani)}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gallery button{height:150px;border-radius:70px 70px 10px 10px;background:linear-gradient(160deg,var(--rani),var(--green));color:var(--paper);font-size:2.6rem}
+dialog{margin:auto;border:6px solid var(--marigold);border-radius:14px;padding:50px;font-size:6rem;background:var(--paper);text-align:center}
+dialog::backdrop{background:#000a}
+input,select{width:100%;padding:11px;margin-bottom:10px;border:2px solid var(--marigold);border-radius:10px;font:inherit;background:#fff;color:#222}
+
+.ic{width:2.6rem;height:2.6rem;vertical-align:middle}
+.tools .ic{width:22px;height:22px}
+.heart{width:.7em;height:.7em}
+.big{width:90px;height:90px;filter:drop-shadow(0 0 18px #ffb627)}
+.lotus{display:block;width:56px;height:56px;margin:0 auto 4px}
+header{position:relative}
+.corner{position:absolute;top:36px;width:70px;height:70px;animation:spin 18s linear infinite}
+.corner.l{left:-18px}.corner.r{right:-18px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lights{display:flex;justify-content:space-around;width:100%;border-top:2px solid #e5b25d88;margin-bottom:12px}
+.cover .lights{position:absolute;top:24px}
+.lights i{width:11px;height:16px;border-radius:50%;background:#ffe27a;box-shadow:0 0 12px 4px #ffc83d;animation:glow 1.4s ease-in-out infinite alternate}
+.lights i:nth-child(even){background:#ff9ab5;box-shadow:0 0 12px 4px #ff6f95;animation-delay:.7s}
+.lights i:nth-child(3n){margin-top:8px}
+@keyframes glow{to{opacity:.35}}
+footer .ic{filter:drop-shadow(0 0 8px #ffb627)}
+</style>
+</head>
+<body>
+<div class="cover" id="cover"><div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><svg class="big" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c10 14 9 24 0 26-9-2-10-12 0-26z" fill="#ffb627"/><path d="M6 36h52c-4 16-15 22-26 22S10 52 6 36z" fill="#d9622b"/><path d="M12 43h40" stroke="#ffd45c" stroke-width="3"/></svg>
+  <p>|| શ્રી ગણેશાય નમઃ ||</p>
+  <h2>આરવ <svg class="heart" viewBox="0 0 64 64" aria-hidden="true"><path fill="#f58fa8" d="M32 56C-12 28 14-4 32 18 50-4 76 28 32 56z"/></svg> દિયા</h2>
+  <p>સગાઈ આમંત્રણ</p>
+  <button id="openBtn">આમંત્રણ ખોલો</button>
+</div>
+<div class="tools">
+  <button id="themeBtn" aria-label="Change colours"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M32 6a26 26 0 100 52c8 0 2-9 8-11s18 3 18-13C58 18 46 6 32 6zM18 34a4 4 0 110-8 4 4 0 010 8zm9-13a4 4 0 110-8 4 4 0 010 8zm16 2a4 4 0 110-8 4 4 0 010 8z"/></svg></button>
+  <button id="musicBtn" aria-label="Play or stop music"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M24 10l30-6v40a9 8 0 11-5-7V16l-20 4v32a9 8 0 11-5-7z"/></svg></button>
+</div>
+<main>
+  <div class="toran" aria-hidden="true"></div>
+
+  <header><div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><svg class="corner l" viewBox="0 0 64 64" aria-hidden="true"><g fill="#f58fa8"><ellipse cx="32" cy="17" rx="9" ry="15" transform="rotate(0 32 32)"/><ellipse cx="32" cy="17" rx="9" ry="15" transform="rotate(45 32 32)"/><ellipse cx="32" cy="17" rx="9" ry="15" transform="rotate(90 32 32)"/><ellipse cx="32" cy="17" rx="9" ry="15" transform="rotate(135 32 32)"/><ellipse cx="32" cy="17" rx="9" ry="15" transform="rotate(180 32 32)"/><ellipse cx="32" cy="17" rx="9" ry="15" transform="rotate(225 32 32)"/><ellipse cx="32" cy="17" rx="9" ry="15" transform="rotate(270 32 32)"/><ellipse cx="32" cy="17" rx="9" ry="15" transform="rotate(315 32 32)"/></g><circle cx="32" cy="32" r="9" fill="#ffd45c"/></svg><svg class="corner r" viewBox="0 0 64 64" aria-hidden="true"><g fill="#f58fa8"><ellipse cx="32" cy="17" rx="9" ry="15" transform="rotate(0 32 32)"/><ellipse cx="32" cy="17" rx="9" ry="15" transform="rotate(45 32 32)"/><ellipse cx="32" cy="17" rx="9" ry="15" transform="rotate(90 32 32)"/><ellipse cx="32" cy="17" rx="9" ry="15" transform="rotate(135 32 32)"/><ellipse cx="32" cy="17" rx="9" ry="15" transform="rotate(180 32 32)"/><ellipse cx="32" cy="17" rx="9" ry="15" transform="rotate(225 32 32)"/><ellipse cx="32" cy="17" rx="9" ry="15" transform="rotate(270 32 32)"/><ellipse cx="32" cy="17" rx="9" ry="15" transform="rotate(315 32 32)"/></g><circle cx="32" cy="32" r="9" fill="#ffd45c"/></svg>
+    <p>|| શ્રી ગણેશાય નમઃ ||</p>
+    <h1>આરવ <small>અને</small> દિયા</h1>
+    <p>Aarav &amp; Diya are getting engaged</p>
+  </header>
+
+  <section>
+    <svg class="lotus" viewBox="0 0 64 64" aria-hidden="true"><g fill="#f58fa8" stroke="#fff" stroke-width="1.5"><path d="M32 50C10 50 4 30 4 30s20-2 28 20z"/><path d="M32 50c22 0 28-20 28-20s-20-2-28 20z"/><path d="M32 50C16 42 16 22 20 16c10 6 14 20 12 34z"/><path d="M32 50c16-8 16-28 12-34-10 6-14 20-12 34z"/><path d="M32 50C22 34 25 16 32 8c7 8 10 26 0 42z"/></g></svg><h2>સગાઈ આમંત્રણ</h2>
+    <p>અમારા પરિવારના શુભ પ્રસંગે આપને સહપરિવાર પધારવા ભાવભર્યું આમંત્રણ છે.</p>
+    <div class="family">
+      <h3>ચિ. આરવ</h3>
+      <p>શ્રીમતી મીનાબેન અને શ્રી રમેશભાઈ પટેલના સુપુત્ર</p>
+    </div>
+    <div class="family">
+      <h3>ચિ. દિયા</h3>
+      <p>શ્રીમતી હંસાબેન અને શ્રી મહેશભાઈ શાહની સુપુત્રી</p>
+    </div>
+  </section>
+
+  <section class="event">
+    <svg class="lotus" viewBox="0 0 64 64" aria-hidden="true"><g fill="#f58fa8" stroke="#fff" stroke-width="1.5"><path d="M32 50C10 50 4 30 4 30s20-2 28 20z"/><path d="M32 50c22 0 28-20 28-20s-20-2-28 20z"/><path d="M32 50C16 42 16 22 20 16c10 6 14 20 12 34z"/><path d="M32 50c16-8 16-28 12-34-10 6-14 20-12 34z"/><path d="M32 50C22 34 25 16 32 8c7 8 10 26 0 42z"/></g></svg><h2>શુભ મુહૂર્ત</h2>
+    <p class="date">14 February 2027</p>
+    <p>રવિવાર, સવારે 10:30 કલાકે<br>ગોળધાણા અને રિંગ સેરેમની, ત્યારબાદ ભોજન</p>
+    <div class="count">
+      <div><strong id="d">0</strong>દિવસ</div>
+      <div><strong id="h">0</strong>કલાક</div>
+      <div><strong id="m">0</strong>મિનિટ</div>
+      <div><strong id="s">0</strong>સેકન્ડ</div>
+    </div>
+  </section>
+
+  <section>
+    <svg class="lotus" viewBox="0 0 64 64" aria-hidden="true"><g fill="#f58fa8" stroke="#fff" stroke-width="1.5"><path d="M32 50C10 50 4 30 4 30s20-2 28 20z"/><path d="M32 50c22 0 28-20 28-20s-20-2-28 20z"/><path d="M32 50C16 42 16 22 20 16c10 6 14 20 12 34z"/><path d="M32 50c16-8 16-28 12-34-10 6-14 20-12 34z"/><path d="M32 50C22 34 25 16 32 8c7 8 10 26 0 42z"/></g></svg><h2>કાર્યક્રમ</h2>
+    <ul class="time">
+      <li><strong>9:30</strong> મહેમાનોનું સ્વાગત અને નાસ્તો</li>
+      <li><strong>10:30</strong> ગોળધાણા વિધિ</li>
+      <li><strong>11:15</strong> રિંગ સેરેમની</li>
+      <li><strong>12:30</strong> સ્નેહ ભોજન</li>
+    </ul>
+    <a class="btn" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Aarav+and+Diya+Sagai&dates=20270214T050000Z/20270214T080000Z&location=Ahmedabad">Add to Google Calendar</a>
+  </section>
+
+  <section>
+    <svg class="lotus" viewBox="0 0 64 64" aria-hidden="true"><g fill="#f58fa8" stroke="#fff" stroke-width="1.5"><path d="M32 50C10 50 4 30 4 30s20-2 28 20z"/><path d="M32 50c22 0 28-20 28-20s-20-2-28 20z"/><path d="M32 50C16 42 16 22 20 16c10 6 14 20 12 34z"/><path d="M32 50c16-8 16-28 12-34-10 6-14 20-12 34z"/><path d="M32 50C22 34 25 16 32 8c7 8 10 26 0 42z"/></g></svg><h2>યાદગાર પળો</h2>
+    <div class="gallery">
+      <button><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#ffd45c" stroke-width="4"><circle cx="24" cy="40" r="15"/><circle cx="40" cy="40" r="15"/></g><path d="M24 14l6 6-6 7-6-7z" fill="#fff"/></svg></button><button><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><g fill="#f58fa8"><ellipse cx="32" cy="17" rx="9" ry="15" transform="rotate(0 32 32)"/><ellipse cx="32" cy="17" rx="9" ry="15" transform="rotate(45 32 32)"/><ellipse cx="32" cy="17" rx="9" ry="15" transform="rotate(90 32 32)"/><ellipse cx="32" cy="17" rx="9" ry="15" transform="rotate(135 32 32)"/><ellipse cx="32" cy="17" rx="9" ry="15" transform="rotate(180 32 32)"/><ellipse cx="32" cy="17" rx="9" ry="15" transform="rotate(225 32 32)"/><ellipse cx="32" cy="17" rx="9" ry="15" transform="rotate(270 32 32)"/><ellipse cx="32" cy="17" rx="9" ry="15" transform="rotate(315 32 32)"/></g><circle cx="32" cy="32" r="9" fill="#ffd45c"/></svg></button><button><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c10 14 9 24 0 26-9-2-10-12 0-26z" fill="#ffb627"/><path d="M6 36h52c-4 16-15 22-26 22S10 52 6 36z" fill="#d9622b"/><path d="M12 43h40" stroke="#ffd45c" stroke-width="3"/></svg></button><button><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><g fill="#f58fa8" stroke="#fff" stroke-width="1.5"><path d="M32 50C10 50 4 30 4 30s20-2 28 20z"/><path d="M32 50c22 0 28-20 28-20s-20-2-28 20z"/><path d="M32 50C16 42 16 22 20 16c10 6 14 20 12 34z"/><path d="M32 50c16-8 16-28 12-34-10 6-14 20-12 34z"/><path d="M32 50C22 34 25 16 32 8c7 8 10 26 0 42z"/></g></svg></button>
+    </div>
+    <dialog onclick="this.close()"></dialog>
+  </section>
+
+  <section>
+    <svg class="lotus" viewBox="0 0 64 64" aria-hidden="true"><g fill="#f58fa8" stroke="#fff" stroke-width="1.5"><path d="M32 50C10 50 4 30 4 30s20-2 28 20z"/><path d="M32 50c22 0 28-20 28-20s-20-2-28 20z"/><path d="M32 50C16 42 16 22 20 16c10 6 14 20 12 34z"/><path d="M32 50c16-8 16-28 12-34-10 6-14 20-12 34z"/><path d="M32 50C22 34 25 16 32 8c7 8 10 26 0 42z"/></g></svg><h2>સ્થળ</h2>
+    <p><strong>શુભમ પાર્ટી પ્લોટ</strong><br>રિંગ રોડ, અમદાવાદ, ગુજરાત</p>
+    <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Ring+Road+Ahmedabad">Open in Google Maps</a>
+
+    <h2 style="margin-top:36px">આપ પધારશો?</h2>
+    <form id="rsvp">
+      <input id="guest" placeholder="આપનું નામ" aria-label="Your name" required>
+      <select id="count" aria-label="Number of guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+      <button>Send RSVP on WhatsApp</button>
+    </form>
+  </section>
+
+  <footer><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c10 14 9 24 0 26-9-2-10-12 0-26z" fill="#ffb627"/><path d="M6 36h52c-4 16-15 22-26 22S10 52 6 36z" fill="#d9622b"/><path d="M12 43h40" stroke="#ffd45c" stroke-width="3"/></svg><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c10 14 9 24 0 26-9-2-10-12 0-26z" fill="#ffb627"/><path d="M6 36h52c-4 16-15 22-26 22S10 52 6 36z" fill="#d9622b"/><path d="M12 43h40" stroke="#ffd45c" stroke-width="3"/></svg><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c10 14 9 24 0 26-9-2-10-12 0-26z" fill="#ffb627"/><path d="M6 36h52c-4 16-15 22-26 22S10 52 6 36z" fill="#d9622b"/><path d="M12 43h40" stroke="#ffd45c" stroke-width="3"/></svg>
+    <p>આપની ઉપસ્થિતિ એ જ અમારો આનંદ<br>લિ. પટેલ પરિવાર અને શાહ પરિવાર</p>
+  </footer>
+</main>
+
+<script>
+// Hanging toran pieces
+document.querySelector('.toran').innerHTML = '<span><i></i><i></i><b></b></span>'.repeat(8);
+
+// Countdown: change the date here
+const target = new Date('2027-02-14T10:30:00+05:30');
+function tick(){
+  const t = Math.max(0, Math.floor((target - Date.now()) / 1000));
+  const values = {d: t/86400, h: t%86400/3600, m: t%3600/60, s: t%60};
+  for (const id in values) document.getElementById(id).textContent = Math.floor(values[id]);
+}
+tick();
+setInterval(tick, 1000);
+
+const $ = id => document.getElementById(id);
+
+function petals(n){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i=0;i<n;i++){
+    const e=document.createElement('i'); e.className='petal';
+    e.style.left=Math.random()*100+'vw';
+    e.style.animationDuration=4+Math.random()*4+'s';
+    e.style.animationDelay=Math.random()*2+'s';
+    e.onanimationend=()=>e.remove();
+    document.body.append(e);
+  }
+}
+
+// Soft music made in the browser, no audio file needed
+let audio, timer, step=0;
+const notes=[261.6,293.7,329.6,392,440,523.3,440,392,329.6,293.7];
+function toggleMusic(){
+  if (timer){ clearInterval(timer); timer=null; $('musicBtn').style.opacity=.6; return; }
+  audio = audio || new AudioContext(); audio.resume();
+  timer=setInterval(()=>{
+    const o=audio.createOscillator(), g=audio.createGain(), t=audio.currentTime;
+    o.frequency.value=notes[step++%notes.length];
+    g.gain.setValueAtTime(.12,t); g.gain.exponentialRampToValueAtTime(.001,t+1.2);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t+1.2);
+  },550);
+  $('musicBtn').style.opacity=1;
+}
+$('musicBtn').onclick=toggleMusic;
+$('openBtn').onclick=()=>{ $('cover').classList.add('open'); petals(40); toggleMusic(); };
+
+const themes=['navy','wine','peacock']; let th=0;
+$('themeBtn').onclick=()=>document.body.dataset.theme=themes[++th%3];
+
+const box=document.querySelector('dialog');
+document.querySelectorAll('.gallery button').forEach(b=>b.onclick=()=>{box.innerHTML=b.innerHTML; box.showModal();});
+
+$('rsvp').onsubmit=e=>{
+  e.preventDefault();
+  const msg=`${$('guest').value} will attend the sagai of Aarav and Diya. Guests: ${$('count').value}`;
+  window.open('https://wa.me/910000000000?text='+encodeURIComponent(msg));
+};
+</script>
+</body>
+</html>
