@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mikael & Liyana - Wedding Invitation</title>
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marcellus&display=swap" rel="stylesheet">
+    <title>Invitation</title>
     <style>
         * {
             margin: 0;
@@ -13,216 +12,23 @@
         }
 
         body {
-            font-family: 'Marcellus', serif;
-            background-color: #f5f5f5;
-            overflow-x: hidden;
+            min-height: 300vh; /* Makes the page scrollable */
+            background-image: url('backgorund_im.png');
+            background-repeat: repeat-y; /* Repeats vertically for continuous scroll */
+            background-position: center top;
+            background-size: contain; /* Maintains image aspect ratio */
+            background-attachment: scroll; /* Background scrolls with content */
         }
 
-        .container {
-            width: 100%;
-            max-width: 100vw;
+        /* Alternative: If you want the background to be fixed while scrolling */
+        /* 
+        body {
+            background-attachment: fixed;
         }
-
-        .page {
-            width: 100vw;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            padding: 40px 20px;
-        }
-
-        .page::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.3);
-            z-index: 1;
-        }
-
-        .content {
-            position: relative;
-            z-index: 2;
-            text-align: center;
-            color: white;
-            max-width: 800px;
-            padding: 60px 40px;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-        }
-
-        /* Page 1 - Main Invitation */
-        .page-1 {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            /* You can also use: */
-            /* background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); */
-            /* background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); */
-            /* background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); */
-        }
-
-        .page-1 .content {
-            background: rgba(255, 255, 255, 0.95);
-            color: #5a4a3a;
-            border: 3px solid rgba(255, 255, 255, 0.3);
-        }
-
-        .decorative-line {
-            width: 80px;
-            height: 2px;
-            background: #c9a66b;
-            margin: 20px auto;
-        }
-
-        .names {
-            font-family: 'Great Vibes', cursive;
-            font-size: 72px;
-            margin: 30px 0;
-            color: #5a4a3a;
-            line-height: 1.2;
-        }
-
-        .ampersand {
-            font-size: 48px;
-            margin: 0 20px;
-            color: #c9a66b;
-        }
-
-        .invitation-text {
-            font-size: 18px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            margin: 20px 0;
-            color: #5a4a3a;
-        }
-
-        .subtitle {
-            font-size: 16px;
-            letter-spacing: 2px;
-            color: #7a6a5a;
-            margin: 15px 0;
-        }
-
-        .date-time {
-            font-size: 20px;
-            margin: 30px 0;
-            line-height: 1.8;
-            color: #5a4a3a;
-        }
-
-        .date-time strong {
-            font-size: 24px;
-            display: block;
-            color: #c9a66b;
-            margin: 10px 0;
-        }
-
-        .venue {
-            font-size: 18px;
-            margin: 25px 0;
-            line-height: 1.6;
-            color: #5a4a3a;
-        }
-
-        .venue-name {
-            font-size: 22px;
-            font-weight: bold;
-            color: #c9a66b;
-            margin: 10px 0;
-        }
-
-        .ornament {
-            font-size: 48px;
-            color: #c9a66b;
-            margin: 20px 0;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .names {
-                font-size: 48px;
-            }
-
-            .ampersand {
-                font-size: 32px;
-            }
-
-            .invitation-text {
-                font-size: 14px;
-            }
-
-            .date-time {
-                font-size: 16px;
-            }
-
-            .content {
-                padding: 40px 20px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .names {
-                font-size: 36px;
-            }
-
-            .invitation-text {
-                font-size: 12px;
-                letter-spacing: 2px;
-            }
-        }
+        */
     </style>
 </head>
 <body>
-    <div class="container">
-        <!-- Page 1: Main Invitation -->
-        <div class="page page-1">
-            <div class="content">
-                <div class="ornament">❦</div>
-                
-                <p class="invitation-text">Together with their families</p>
-                
-                <div class="decorative-line"></div>
-                
-                <h1 class="names">
-                    Mikael <span class="ampersand">&</span> Liyana
-                </h1>
-                
-                <div class="decorative-line"></div>
-                
-                <p class="subtitle">Request the honor of your presence</p>
-                <p class="subtitle">at the celebration of their marriage</p>
-                
-                <div class="date-time">
-                    <strong>Saturday, the Twenty-Seventh of December</strong>
-                    Two Thousand and Twenty-Six
-                    <br><br>
-                    <strong>6:00 PM</strong>
-                    Ceremony & Reception to Follow
-                </div>
-                
-                <div class="decorative-line"></div>
-                
-                <div class="venue">
-                    <p class="venue-name">The Grand Ballroom</p>
-                    <p>123 Elegant Avenue</p>
-                    <p>City, State 12345</p>
-                </div>
-                
-                <div class="decorative-line"></div>
-                
-                <p class="subtitle">Kindly RSVP by December 1st, 2026</p>
-                
-                <div class="ornament">❦</div>
-            </div>
-        </div>
-    </div>
+    <!-- Your content goes here -->
 </body>
 </html>
