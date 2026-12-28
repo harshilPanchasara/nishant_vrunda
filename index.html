@@ -56,6 +56,25 @@
   a:focus-visible, canvas:focus-visible { outline: 2px solid #fff; }
 
   #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; }
+
+  /* Animation after scratching */
+  #heart.open { animation: beat 1.6s ease-out; }
+  #heart.open::before, #heart.open::after {           /* two rings of light */
+    content: ''; position: absolute; inset: 8%; border-radius: 50%; pointer-events: none;
+    border: 2px solid #f6dc8a; box-shadow: 0 0 24px #f6dc8a; opacity: 0;
+    animation: ring 1.4s ease-out; }
+  #heart.open::after { animation-delay: .35s; }
+  #heart.open #secret { animation: glow 2.4s ease-in-out 1.6s infinite alternate; }
+  #heart.open #secret > * { animation: rise .9s cubic-bezier(.2,1.6,.4,1) both; }
+  #heart.open #secret > b { animation-delay: .3s; }
+  .spark { position: absolute; color: #fff3b8; font-style: normal; pointer-events: none;
+           text-shadow: 0 0 8px #ffd966; opacity: 0; animation: twinkle 1.8s ease-in-out infinite; }
+  @keyframes beat { 15% { transform: scale(1.18); } 30% { transform: scale(.96); }
+                    45% { transform: scale(1.09); } 65% { transform: scale(1); } }
+  @keyframes ring { from { opacity: 1; transform: scale(.5); } to { opacity: 0; transform: scale(2.2); } }
+  @keyframes glow { to { text-shadow: 0 0 10px #fff, 0 0 18px #ffd966; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(20px) scale(.4); } }
+  @keyframes twinkle { 50% { opacity: 1; transform: scale(1.3) rotate(90deg); } }
 </style>
 </head>
 <body>
@@ -240,19 +259,21 @@ function reveal() {
   } else {
     pill.textContent = 'See you there!';
   }
-  petals();
+  celebrate();
 }
 
-// Raining colourful papers
+// Gentle rain of golden and silver hearts
 const sky = document.getElementById('confetti');
 const pen = sky.getContext('2d');
-const colors = ['#ff4d6d', '#ffd60a', '#4cc9f0', '#80ed99', '#c77dff', '#ff9e00', '#ffffff'];
+const colors = ['#e8c766', '#d4af37', '#f6e3a1', '#c9ced6', '#eef1f5'];
 const rand = (a, b) => a + Math.random() * (b - a);
+const shape = new Path2D('M0,-3 C-2,-8 -10,-7 -10,-1 C-10,4 -3,7 0,10 C3,7 10,4 10,-1 C10,-7 2,-8 0,-3 Z');
+const RAIN_COUNT = 22;                 // fewer = lighter rain
 
-function paper(y, burst) {
-  return { x: rand(0, innerWidth), y, w: rand(6, 11), h: rand(9, 16), burst,
-           color: colors[Math.floor(rand(0, colors.length))],
-           speed: rand(60, 150), sway: rand(10, 45), angle: rand(0, 6.3), spin: rand(-4, 4) };
+function drop(y) {
+  return { x: rand(0, innerWidth), y, vx: 0, vy: rand(35, 75), size: rand(.45, .85),
+           alpha: rand(.45, .8), color: colors[Math.floor(rand(0, colors.length))],
+           angle: rand(0, 6.3), spin: rand(.6, 1.8), burst: false, life: 1 };
 }
 function size() {
   const k = window.devicePixelRatio || 1;
@@ -263,27 +284,31 @@ function size() {
 size();
 addEventListener('resize', size);
 
-let papers = Array.from({ length: 70 }, () => paper(rand(-innerHeight, innerHeight), false));
+let hearts = Array.from({ length: RAIN_COUNT }, () => drop(rand(-innerHeight, innerHeight)));
 let before = performance.now();
 
 function rain(now) {
   const dt = Math.min((now - before) / 1000, .05);
   before = now;
   pen.clearRect(0, 0, innerWidth, innerHeight);
-  papers = papers.filter(p => {
-    p.y += p.speed * dt;
+  hearts = hearts.filter(p => {
     p.angle += p.spin * dt;
-    if (p.y > innerHeight + 20) {
-      if (p.burst) return false;       // extra papers fall only once
-      p.y = -20;
-      p.x = rand(0, innerWidth);
+    if (p.burst) {                     // shot out of the heart, then falls and fades
+      p.vx *= 1 - 1.2 * dt;
+      p.vy += (110 - p.vy) * 1.6 * dt;
+      p.life -= dt / 3;
+      if (p.life <= 0) return false;
     }
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    if (!p.burst && p.y > innerHeight + 20) Object.assign(p, drop(-20));
     pen.save();
-    pen.translate(p.x + Math.sin(p.angle) * p.sway, p.y);
-    pen.rotate(p.angle);
-    pen.scale(1, Math.cos(p.angle * 2));   // flipping paper look
+    pen.translate(p.x + Math.sin(p.angle) * 12, p.y);
+    pen.rotate(Math.sin(p.angle) * .4);
+    pen.scale(p.size, p.size);
+    pen.globalAlpha = p.alpha * Math.min(1, p.life * 2);
     pen.fillStyle = p.color;
-    pen.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+    pen.fill(shape);
     pen.restore();
     return true;
   });
@@ -291,9 +316,27 @@ function rain(now) {
 }
 requestAnimationFrame(rain);
 
-// Extra shower when the heart is revealed
-function petals() {
-  for (let i = 0; i < 150; i++) papers.push(paper(rand(-innerHeight * .7, 0), true));
+// Celebration when the heart is revealed
+function celebrate() {
+  const box = document.getElementById('heart');
+  box.classList.add('open');
+
+  const r = box.getBoundingClientRect();
+  for (let i = 0; i < 60; i++) {
+    const dir = rand(0, Math.PI * 2), power = rand(90, 330);
+    hearts.push({ ...drop(0), burst: true, alpha: 1, size: rand(.5, 1.2),
+                  x: r.left + r.width / 2, y: r.top + r.height / 2,
+                  vx: Math.cos(dir) * power, vy: Math.sin(dir) * power - 80 });
+  }
+
+  // twinkling stars around the heart
+  [[-6, 8], [96, 4], [-10, 55], [102, 50], [12, 88], [82, 90], [47, -12]].forEach(([x, y], i) => {
+    const star = document.createElement('i');
+    star.className = 'spark';
+    star.textContent = '✦';
+    star.style.cssText = `left:${x}%; top:${y}%; font-size:${3 + i % 3}cqw; animation-delay:${i * .25}s`;
+    box.appendChild(star);
+  });
 }
 </script>
 </body>
