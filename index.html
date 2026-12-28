@@ -35,30 +35,33 @@
 
   #pill   { left: 36%; width: 28%; top: 48.9%; height: 1.65%; font-size: 3.2cqw;
             font-weight: 700; text-decoration: none; }
-  #card   { left: 22%; width: 56%; top: 52.3%; height: 7.5%; color: #6e5214;
-            font-size: 4.3cqw; font-weight: 700; gap: 1cqw; }
-  #card .script { font-size: 7.5cqw; font-weight: 400; }
+  /* Photo and map frames */
+  .frame  { position: absolute; overflow: hidden; border-radius: 2.8cqw; }
+  .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  #card   { left: 17.9%; width: 64.4%; top: 51.55%; height: 9.03%; }
+  #card img { object-position: 50% 3%; }          /* keeps both faces in view */
 
   .count  { top: 61.55%; height: 3.3%; width: 14.2%; font-size: 6.5cqw; font-weight: 700; }
   .count small { font-size: 2.7cqw; font-weight: 500; }
 
-  #note   { left: 16%; width: 68%; top: 68%; height: 9%; font-size: 4.6cqw; gap: 2cqw; }
+  #note   { left: 14%; width: 72%; top: 66.8%; height: 11.4%; font-size: 4.4cqw; gap: 2cqw; }
   #note .script { font-size: 8cqw; }
+  #directions { border: 1px solid #e8c766; border-radius: 10cqw; padding: 1cqw 4cqw;
+                font-weight: 700; text-decoration: none; }
 
-  #map    { left: 17.5%; width: 65.5%; top: 80.5%; height: 9.7%; border-radius: 3cqw; }
+  #map    { left: 17.9%; width: 64.4%; top: 80.6%; height: 9.45%; }
+  #map img { transform: scale(1.15); }
   #footer { left: 25%; width: 50%; top: 92.7%; height: 1.5%; font-size: 3.6cqw; }
 
   a:focus-visible, canvas:focus-visible { outline: 2px solid #fff; }
 
-  .petal { position: fixed; top: -20px; width: 10px; height: 14px; pointer-events: none;
-           border-radius: 50% 0 50% 50%; animation: fall linear forwards; z-index: 20; }
-  @keyframes fall { to { transform: translate(var(--drift), 105vh) rotate(540deg); } }
-  @media (prefers-reduced-motion: reduce) { .petal { display: none; } }
+  #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; }
 </style>
 </head>
 <body>
+<canvas id="confetti" aria-hidden="true"></canvas>
 <div class="invite">
-  <img src="background_im.png" alt="Invitation background">
+  <img id="bg" src="image.png" alt="Invitation background">
 
   <div class="box gold" id="intro">
     <p>With joy in our hearts,<br>we invite you to celebrate</p>
@@ -77,10 +80,8 @@
 
   <a class="box gold" id="pill" target="_blank" rel="noopener">Scratch the heart</a>
 
-  <div class="box" id="card">
-    <span class="script" data-fill="occasion"></span>
-    <span data-fill="timeText"></span>
-    <span data-fill="venue"></span>
+  <div class="frame" id="card">
+    <img src="image1.jpeg" alt="The couple">
   </div>
 
   <div class="box gold count" style="left:17.5%"><span id="d">--</span><small>Days</small></div>
@@ -90,11 +91,14 @@
 
   <div class="box gold" id="note">
     <span class="script">Join us</span>
+    <span><b data-fill="timeText"></b><br><b data-fill="venue"></b></span>
     <span>Your presence and blessings<br>will make our day complete.</span>
-    <span>Tap the map for directions</span>
+    <a id="directions" class="gold" target="_blank" rel="noopener">📍 Get Directions</a>
   </div>
 
-  <a id="map" class="box" target="_blank" rel="noopener" aria-label="Open venue in Google Maps"></a>
+  <a id="map" class="frame" target="_blank" rel="noopener" aria-label="Open venue in Google Maps">
+    <img src="image2.jpeg" alt="Map of Rajsitapur">
+  </a>
   <div class="box gold" id="footer">We look forward to seeing you</div>
 </div>
 
@@ -103,20 +107,35 @@
 const EVENT = {
   names:    'Bride & Groom',
   occasion: 'Wedding Ceremony',
-  date:     '',              // e.g. '2027-02-14T10:30:00+05:30'
-  venue:    'Venue name, Dakor',
-  mapQuery: 'Dakor, Gujarat' // full venue name or address
+  date:     '2027-02-01',    // year-month-day
+  venue:    'Rajsitapur',        // add the hall or home name if you like
+  mapUrl:   'https://maps.app.goo.gl/JSDrox4D8mdzj4aF9'
 };
 // ==================================
 
-const when = EVENT.date ? new Date(EVENT.date) : null;
+// Tries other file types if image.png is not there
+const bg = document.getElementById('bg');
+const names = ['image.jpg', 'image.jpeg', 'image.webp', 'background_im.png'];
+function nextImage() { if (names.length) bg.src = names.shift(); }
+bg.addEventListener('error', nextImage);
+if (bg.complete && !bg.naturalWidth) nextImage();
+
+// If image1.jpeg or image2.jpeg is saved as .jpg, use that
+document.querySelectorAll('.frame img').forEach(img => {
+  const useJpg = () => { if (img.src.endsWith('.jpeg')) img.src = img.src.replace(/jpeg$/, 'jpg'); };
+  img.addEventListener('error', useJpg);
+  if (img.complete && !img.naturalWidth) useJpg();
+});
+
+// Counts down to midnight (India time) at the start of the date
+const when = EVENT.date ? new Date(EVENT.date + 'T00:00:00+05:30') : null;
 const india = opts => when.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', ...opts });
-EVENT.dateText = when ? india({ day: 'numeric', month: 'long', year: 'numeric' }) : 'Date coming soon';
-EVENT.timeText = when ? india({ weekday: 'long', hour: 'numeric', minute: '2-digit' }) : 'Time to be announced';
+EVENT.dateText = when ? '1st February ' + EVENT.date.slice(0, 4) : 'Date coming soon';
+EVENT.timeText = when ? india({ weekday: 'long' }) + ', ' + EVENT.dateText : 'Date coming soon';
 
 document.querySelectorAll('[data-fill]').forEach(el => el.textContent = EVENT[el.dataset.fill]);
-document.getElementById('map').href =
-  'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(EVENT.mapQuery);
+document.getElementById('map').href = EVENT.mapUrl;
+document.getElementById('directions').href = EVENT.mapUrl;
 
 // Countdown
 function tick() {
@@ -149,7 +168,7 @@ function paintCover() {
   ctx.fillStyle = '#4a3505';
   ctx.textAlign = 'center';
   ctx.font = 'bold 62px Georgia, serif';
-  ctx.fillText('Scratch Me!', 287, 220);
+  ctx.fillText('Scratch It!', 287, 220);
 }
 paintCover();
 
@@ -210,13 +229,13 @@ function reveal() {
 
   const pill = document.getElementById('pill');
   if (when) {
-    const stamp = d => d.toISOString().replace(/[-:]|\.\d{3}/g, '');
+    const day = EVENT.date.replace(/-/g, '');
     pill.textContent = 'Add to Calendar';
     pill.href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
       action: 'TEMPLATE',
       text: EVENT.occasion + ' - ' + EVENT.names,
-      dates: stamp(when) + '/' + stamp(new Date(+when + 3 * 3600e3)),
-      location: EVENT.venue
+      dates: day + '/' + (Number(day) + 1),   // all-day event
+      location: EVENT.mapUrl
     });
   } else {
     pill.textContent = 'See you there!';
@@ -224,18 +243,57 @@ function reveal() {
   petals();
 }
 
+// Raining colourful papers
+const sky = document.getElementById('confetti');
+const pen = sky.getContext('2d');
+const colors = ['#ff4d6d', '#ffd60a', '#4cc9f0', '#80ed99', '#c77dff', '#ff9e00', '#ffffff'];
+const rand = (a, b) => a + Math.random() * (b - a);
+
+function paper(y, burst) {
+  return { x: rand(0, innerWidth), y, w: rand(6, 11), h: rand(9, 16), burst,
+           color: colors[Math.floor(rand(0, colors.length))],
+           speed: rand(60, 150), sway: rand(10, 45), angle: rand(0, 6.3), spin: rand(-4, 4) };
+}
+function size() {
+  const k = window.devicePixelRatio || 1;
+  sky.width = innerWidth * k;
+  sky.height = innerHeight * k;
+  pen.setTransform(k, 0, 0, k, 0, 0);
+}
+size();
+addEventListener('resize', size);
+
+let papers = Array.from({ length: 70 }, () => paper(rand(-innerHeight, innerHeight), false));
+let before = performance.now();
+
+function rain(now) {
+  const dt = Math.min((now - before) / 1000, .05);
+  before = now;
+  pen.clearRect(0, 0, innerWidth, innerHeight);
+  papers = papers.filter(p => {
+    p.y += p.speed * dt;
+    p.angle += p.spin * dt;
+    if (p.y > innerHeight + 20) {
+      if (p.burst) return false;       // extra papers fall only once
+      p.y = -20;
+      p.x = rand(0, innerWidth);
+    }
+    pen.save();
+    pen.translate(p.x + Math.sin(p.angle) * p.sway, p.y);
+    pen.rotate(p.angle);
+    pen.scale(1, Math.cos(p.angle * 2));   // flipping paper look
+    pen.fillStyle = p.color;
+    pen.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+    pen.restore();
+    return true;
+  });
+  requestAnimationFrame(rain);
+}
+requestAnimationFrame(rain);
+
+// Extra shower when the heart is revealed
 function petals() {
-  const colors = ['#f7ecd0', '#e8c766', '#fff8e7'];
-  for (let i = 0; i < 50; i++) {
-    const p = document.createElement('i');
-    p.className = 'petal';
-    p.style.left = Math.random() * 100 + 'vw';
-    p.style.background = colors[i % 3];
-    p.style.animationDuration = 2.5 + Math.random() * 2.5 + 's';
-    p.style.setProperty('--drift', Math.random() * 160 - 80 + 'px');
-    p.addEventListener('animationend', () => p.remove());
-    document.body.appendChild(p);
-  }
+  for (let i = 0; i < 150; i++) papers.push(paper(rand(-innerHeight * .7, 0), true));
 }
 </script>
 </body>
