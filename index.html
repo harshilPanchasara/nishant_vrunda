@@ -333,31 +333,77 @@ document.getElementById('directions').href = EVENT.mapUrl;
     return t;
   }
 
+  // The bow picture is cut into its real parts, traced in picture pixels (left half;
+  // the right half is the mirror image)
+  const KNOT = [462, 92];
+  const TRACE = {
+    tail:  [[450,102],[466,108],[478,135],[474,165],[466,190],[455,220],[440,252],[432,267],[422,252],[411,229],[390,230],[367,236],[378,214],[392,188],[404,168],[421,145],[436,128]],
+    lower: [[317,68],[340,77],[370,89],[400,97],[466,91],[466,101],[455,113],[441,128],[420,137],[400,149],[370,160],[338,168],[330,146],[320,132],[317,100]],
+    upper: [[317,64],[329,35],[338,16],[343,2],[363,1],[382,11],[406,22],[432,37],[452,54],[465,72],[468,91],[450,95],[420,97],[400,96],[370,88],[340,76],[317,67]]
+  };
+  let parts;
+
+  // distance from a point to a traced shape (0 when inside)
+  function distance(x, y, poly) {
+    let inside = false, best = 1e9;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const [ax, ay] = poly[j], [bx, by] = poly[i];
+      if ((ay > y) !== (by > y) && x < ax + (y - ay) / (by - ay) * (bx - ax)) inside = !inside;
+      const t = clamp(((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2 || 1));
+      best = Math.min(best, Math.hypot(x - ax - t * (bx - ax), y - ay - t * (by - ay)));
+    }
+    return inside ? 0 : best;
+  }
+
+  function piece(canvas, box) {
+    // soft shadow, drawn far off-screen so only the blur lands on the canvas
+    const s = makeCanvas(canvas.width, canvas.height), sg = s.getContext('2d');
+    sg.shadowColor = '#000'; sg.shadowBlur = 16; sg.shadowOffsetX = 2000;
+    sg.drawImage(canvas, -2000, 0);
+    return { colour: upload(canvas), shadow: upload(s), w: canvas.width, h: canvas.height, box };
+  }
+
   function prepare() {
-    const ih = still.naturalHeight;
-    textures = [0, 1].map(side => {
-      const c = makeCanvas(HALF + PAD * 2, ih + PAD * 2), g = c.getContext('2d');
-      g.save();
-      g.beginPath(); g.rect(0, 0, PAD + HALF, c.height); g.clip();
-      g.translate(PAD, PAD);
-      if (side) { g.translate(IW, 0); g.scale(-1, 1); }
-      g.drawImage(still, 0, 0);
-      g.restore();
-      // cover the flower on the half itself, it is a separate piece
-      g.globalCompositeOperation = 'source-atop';
-      const r = g.createRadialGradient(PAD + HALF, PAD + 89, 8, PAD + HALF, PAD + 89, 46);
-      r.addColorStop(0, '#5c0710'); r.addColorStop(.75, '#7e0d19'); r.addColorStop(1, '#7e0d1900');
-      g.fillStyle = r;
-      g.fillRect(0, 0, c.width, c.height);
-      // soft shadow, drawn far off-screen so only the blur lands on the canvas
-      const s = makeCanvas(c.width, c.height), sg = s.getContext('2d');
-      sg.shadowColor = '#000'; sg.shadowBlur = 18; sg.shadowOffsetX = 2000;
-      sg.drawImage(c, -2000, 0);
-      return { colour: upload(c), shadow: upload(s), w: c.width, h: c.height };
+    const ih = still.naturalHeight, w = HALF + PAD * 2, h = ih + PAD * 2;
+    parts = [0, 1].map(side => {
+      const full = makeCanvas(w, h), fg = full.getContext('2d', { willReadFrequently: true });
+      fg.translate(PAD, PAD);
+      if (side) { fg.translate(IW, 0); fg.scale(-1, 1); }
+      fg.drawImage(still, 0, 0);
+      const source = fg.getImageData(0, 0, w, h);
+
+      // flat ribbon: the real outer part, continued underneath the bow up to the knot
+      const band = makeCanvas(w, h), bg = band.getContext('2d');
+      bg.drawImage(full, 0, 0, PAD + 318, h, 0, 0, PAD + 318, h);
+      for (let x = 318; x < HALF; x++) {
+        const from = x < 418 ? 635 - x : x - 200;
+        const thin = 1 - .4 * ease((x - 420) / 60);        // gathered at the knot
+        bg.drawImage(full, PAD + from, PAD + 50, 1, 70, PAD + x, PAD + MID - 34 * thin, 1.5, 70 * thin);
+      }
+
+      // every bow pixel goes to the traced part it is nearest to
+      const layers = {}, names = Object.keys(TRACE);
+      names.forEach(n => layers[n] = new ImageData(w, h));
+      for (let y = 0; y < h; y++)
+        for (let x = 0; x < w; x++) {
+          const at = (y * w + x) * 4, px = x - PAD, py = y - PAD;
+          if (!source.data[at + 3] || px < 314 || Math.hypot(px - HALF, py - 89) < 30) continue;
+          let best = null, d = 9;
+          for (const n of names) { const q = distance(px, py, TRACE[n]); if (q < d) { d = q; best = n; } }
+          if (best) layers[best].data.set(source.data.subarray(at, at + 4), at);
+        }
+      const out = { band: piece(band, [0, 40, HALF, 130]) };
+      names.forEach(n => {
+        const c = makeCanvas(w, h);
+        c.getContext('2d').putImageData(layers[n], 0, 0);
+        const xs = TRACE[n].map(p => p[0]), ys = TRACE[n].map(p => p[1]);
+        out[n] = piece(c, [Math.min(...xs) - 10, Math.min(...ys) - 10, Math.max(...xs) + 10, Math.max(...ys) + 10]);
+      });
+      return out;
     });
-    const f = makeCanvas(76, 76), fg = f.getContext('2d');
-    fg.beginPath(); fg.arc(38, 38, 36, 0, 7); fg.clip();
-    fg.drawImage(still, 445, 51, 76, 76, 0, 0, 76, 76);
+    const f = makeCanvas(68, 68), g = f.getContext('2d');
+    g.beginPath(); g.arc(34, 34, 33, 0, 7); g.clip();
+    g.drawImage(still, 451, 55, 68, 68, 0, 0, 68, 68);
     flower = upload(f);
 
     const shader = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
@@ -409,30 +455,61 @@ document.getElementById('directions').href = EVENT.mapUrl;
     }
   }
 
+  const LAG = .14;                     // the right side gives way a moment after the left
+  const DROP = 1.6, DOORS = 2.4;     // ribbon lets go, then the doors move
   const doorAngle = (t, side) => {
-    const s = t - 1.75 - side * .07;
+    const s = t - DOORS - side * .07;
     return (5 * ease(s / .45) + 95 * ease((s - .3) / 2.2)) * Math.PI / 180;
   };
 
-  // picture point of one half -> screen point
-  function place(side, x, y, t) {
-    const pull = ease(t / .7), slip = ease((t - .3) / .85);
-    // loops slip through the knot (the bow gets narrower, the flat ribbon longer)
-    const r = HALF - x, R = 170, rr = R * (1 - .7 * slip);
-    const nr = r < R ? r * rr / R : mix(rr, HALF, (r - R) / (HALF - R));
-    const bow = clamp(1.25 - r / R);                      // 1 near the knot, 0 on the flat part
-    let off = y - MID;
-    if (off > 30) off = 30 + (off - 30) * (1 + bow * (.3 * pull + .18 * slip));   // tails are pulled longer
-    else off *= 1 - bow * (.1 * pull + .7 * slip);                                // loops flatten
-    const s = HALF - nr, nodes = halves[side];
+  // a point on the flat ribbon, carried along the falling chain
+  function onChain(side, x, y) {
+    const s = x, nodes = halves[side];
     const i = Math.min(N - 1, Math.max(0, Math.floor(s / SEG))), f = s / SEG - i;
     const a = nodes[i], b = nodes[i + 1];
     const len = Math.hypot(b.x - a.x, b.y - a.y) || 1, tx = (b.x - a.x) / len, ty = (b.y - a.y) / len;
-    const band = Math.max(-34, Math.min(34, off)), extra = off - band;           // loose ends hang straight down
-    const X = mix(a.x, b.x, f) - ty * band;
-    const Y = mix(a.y, b.y, f) + tx * band + extra;
-    const fold = 1 - .34 * Math.abs(ty) * (.5 + .5 * Math.sin(s / 34)) - .1 * slip * bow;
-    return [(X + 30 * ease((t - 1.05) / .8)) * U, W * .5807 + Y * U, fold];
+    return [mix(a.x, b.x, f) - ty * (y - MID), mix(a.y, b.y, f) + tx * (y - MID), ty];
+  }
+
+  // picture point of one part -> screen point. The story: the tail is tugged, its loop
+  // is drawn through the knot, the freed loop goes limp and hangs, then everything falls.
+  function place(side, name, x, y, t) {
+    const T = t - side * LAG;
+    let X, Y, light = 1;
+    if (name === 'band') {
+      const [bx, by, slope] = onChain(side, x, y);
+      X = bx; Y = by; light = 1 - .34 * Math.abs(slope) * (.5 + .5 * Math.sin(x / 34));
+    } else {
+      const tug = ease((T - .12) / .75);               // hand pulls the tail
+      const draw = ease((T - .3) / .8);                // loop slides through
+      const limp = ease((T - .5) / .8);              // loop loses its shape
+      const swayT = Math.max(0, T - 1.2);
+      const sway = .16 * Math.sin(swayT * 8) * Math.exp(-2.4 * swayT) * ease(swayT / .2);
+      let dx = x - KNOT[0], dy = y - KNOT[1];
+      const r = Math.hypot(dx, dy), far = clamp(r / 150);
+      let turn;
+      // along = down the length of the part, across = its width
+      const axis = name === 'tail' ? [-.43, .9] : name === 'upper' ? [-.93, -.37] : [-.95, .31];
+      let along = dx * axis[0] + dy * axis[1], across = dy * axis[0] - dx * axis[1];
+      if (name === 'tail') {
+        along *= 1 + .42 * tug;
+        across *= 1 - .28 * tug;
+        turn = .22 * tug * (1 - limp) - .45 * limp + sway * far;
+      } else {
+        along *= 1 - .1 * draw + .14 * limp;            // stays long, like a freed ribbon
+        across *= 1 - .2 * draw - .18 * limp;
+        // the tip lags behind the root, so the loop bends like satin instead of turning stiffly
+        turn = -(name === 'upper' ? 1.6 : .7) * ease((T - .48 - .3 * far) / .75) + sway * far;
+        light = 1 - .28 * limp * (.5 + .5 * Math.sin(r / 22));
+      }
+      dx = along * axis[0] - across * axis[1];
+      dy = along * axis[1] + across * axis[0];
+      const c = Math.cos(turn), sn = Math.sin(turn);
+      const [kx, ky] = onChain(side, KNOT[0], KNOT[1]);
+      X = kx + dx * c - dy * sn - (name === 'tail' ? 22 * tug * (1 - limp) : 0);
+      Y = ky + dx * sn + dy * c;
+    }
+    return [(X + 30 * ease((t - DROP) / .8)) * U, W * .5807 + Y * U, light];
   }
 
   // turn a screen point together with its door (same perspective as the CSS)
@@ -458,14 +535,16 @@ document.getElementById('directions').href = EVENT.mapUrl;
     gl.viewport(0, 0, cv.width, cv.height);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform2f(loc.size, W, H);
-    const cols = 60, rows = 26;
-    textures.forEach((tex, side) => {
-      const angle = doorAngle(t, side), pts = [];
+    const order = ['band', 'tail', 'lower', 'upper'];
+    order.forEach(name => parts.forEach((set, side) => {
+      const tex = set[name], angle = doorAngle(t, side), pts = [];
+      const [x0, y0, x1, y1] = tex.box, cols = name === 'band' ? 48 : 16, rows = name === 'band' ? 6 : 16;
       for (let j = 0; j <= rows; j++)
         for (let i = 0; i <= cols; i++) {
-          const u = i / cols, v = j / rows;
-          const [X, Y, light] = place(side, Math.min(u * tex.w - PAD, HALF), v * tex.h - PAD, t);
-          pts.push([...swing(side, X, Y, angle), u, v, light * (1 - .55 * Math.sin(Math.min(angle, 1.57)))]);
+          const x = mix(x0, x1, i / cols), y = mix(y0, y1, j / rows);
+          const [X, Y, light] = place(side, name, x, y, t);
+          pts.push([...swing(side, X, Y, angle), (x + PAD) / tex.w, (y + PAD) / tex.h,
+                    light * (1 - .55 * Math.sin(Math.min(angle, 1.57)))]);
         }
       const data = [];
       for (let j = 0; j < rows; j++)
@@ -474,14 +553,14 @@ document.getElementById('directions').href = EVENT.mapUrl;
           for (const n of [a, a + 1, b, a + 1, b + 1, b]) data.push(...pts[n]);
         }
       const shade = data.slice();
-      for (let n = 1; n < shade.length; n += 5) shade[n] += 14 * U;
-      mesh(shade, tex.shadow, 1, 1);
+      for (let n = 1; n < shade.length; n += 5) shade[n] += 12 * U;
+      mesh(shade, tex.shadow, .8, 1);
       mesh(data, tex.colour, 1, 0);
-    });
+    }));
     // the flower loosens, then drops and tumbles
-    const fall = Math.max(0, t - .95), alpha = 1 - ease((fall - .25) / .5);
+    const fall = Math.max(0, t - 1.3), alpha = 1 - ease((fall - .25) / .5);
     if (alpha > 0) {
-      const size = 38 * U, spin = -.5 * ease(t / .9) + 3.2 * fall;
+      const size = 34 * U, spin = -.35 * ease((t - .5) / .8) + 3.2 * fall;
       const cx = (HALF + 90 * fall) * U;
       const cy = W * .5807 + (89 + 8 * ease((t - .4) / .5) - 160 * fall + 1300 * fall * fall) * U;
       const q = [[-1, -1], [1, -1], [-1, 1], [1, -1], [1, 1], [-1, 1]].flatMap(([x, y]) =>
@@ -497,9 +576,9 @@ document.getElementById('directions').href = EVENT.mapUrl;
       door.style.transform = `rotateY(${(side ? -1 : 1) * angle}rad)`;
       door.style.setProperty('--shade', (.7 * Math.sin(Math.min(angle, 1.57))).toFixed(3));
     });
-    stage.style.setProperty('--light', (ease((t - 1.8) / .6) * (1 - ease((t - 2.7) / 1.1))).toFixed(3));
-    gate.style.backgroundColor = `rgba(5,11,22,${1 - ease((t - 2.3) / 1.4)})`;
-    gate.style.opacity = 1 - ease((t - 3.8) / .6);
+    stage.style.setProperty('--light', (ease((t - DOORS - .05) / .6) * (1 - ease((t - DOORS - .95) / 1.1))).toFixed(3));
+    gate.style.backgroundColor = `rgba(5,11,22,${1 - ease((t - DOORS - .55) / 1.4)})`;
+    gate.style.opacity = 1 - ease((t - DOORS - 2.05) / .6);
   }
 
   function open() {
@@ -516,13 +595,13 @@ document.getElementById('directions').href = EVENT.mapUrl;
     requestAnimationFrame(function frame(now) {
       const dt = last === null ? 0 : Math.min((now - last) / 1000, .05);   // a slow phone never skips
       last = now; t += dt;
-      if (t > 1.05) {
+      if (t > DROP) {
         owed += dt;
         while (owed >= 1 / 120) { halves.forEach(h => step(h, 1 / 120)); owed -= 1 / 120; }
       }
       pose(t);
       render(t);
-      if (t < 4.4) requestAnimationFrame(frame); else finish();
+      if (t < DOORS + 2.65) requestAnimationFrame(frame); else finish();
     });
   }
   function finish() { document.body.classList.remove('closed'); gate.remove(); }
